@@ -7,11 +7,6 @@ import (
 	"go-basics-example/types"
 	"go-basics-example/collections"
 	"go-basics-example/concurrency"
-	"log"
-	"net/http"
-	"go-basics-example/graph"
-	"github.com/99designs/gqlgen/graphql/handler"
-	"github.com/99designs/gqlgen/graphql/playground"
 )
 
 func main() {
@@ -41,16 +36,4 @@ func main() {
 	fmt.Println("\n== Concurrency ==")
 	concurrency.GoroutineExample()
 	concurrency.ChannelExample()
-
-	resolver := &graph.Resolver{}
-
-	srv := handler.NewDefaultServer(graph.NewExecutableSchema(
-		graph.Config{Resolvers: resolver},
-	))
-
-	http.Handle("/", playground.Handler("GraphQL Playground", "/query"))
-	http.Handle("/query", srv)
-
-	log.Println("Server running at http://localhost:8080/")
-	log.Fatal(http.ListenAndServe(":8080", nil))
 }
