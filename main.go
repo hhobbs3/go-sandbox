@@ -48,4 +48,16 @@ func main() {
 
 	fmt.Println("\n== Enum Stringer Example ==")
 	types.ExampleEnumStringer()
+
+	fmt.Println("\n== Select Statement Example ==")
+	basics.SelectExample()
+
+	fmt.Println("\n== Mutex Example ==")
+	basics.MutexExample()
+
+	fmt.Println("\n== Context Example ==")
+	basics.ContextExample()
+
+	fmt.Println("\n== Blank Identifier Example ==")
+	basics.BlankIdentifierExample()
 }
