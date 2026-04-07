@@ -4,9 +4,9 @@ import (
 	"fmt"
 
 	"go-basics-example/basics"
-	"go-basics-example/types"
 	"go-basics-example/collections"
 	"go-basics-example/concurrency"
+	"go-basics-example/types"
 )
 
 func main() {
@@ -36,4 +36,16 @@ func main() {
 	fmt.Println("\n== Concurrency ==")
 	concurrency.GoroutineExample()
 	concurrency.ChannelExample()
+
+	fmt.Println("\n== Error Handling Example ==")
+	basics.ExampleDivide()
+
+	fmt.Println("\n== Defer, Panic, Recover Example ==")
+	basics.ExampleDangerousDivide()
+
+	fmt.Println("\n== Enum-like Pattern Example ==")
+	types.ExampleEnum()
+
+	fmt.Println("\n== Enum Stringer Example ==")
+	types.ExampleEnumStringer()
 }
